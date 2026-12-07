@@ -987,37 +987,97 @@ namespace RC::Unreal::UnrealInitializer
 
             // First pass overrides
             if (UnrealConfig.ScanOverrides.version_finder)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN version_finder\n"));
                 UnrealConfig.ScanOverrides.version_finder(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END version_finder\n"));
+            }
             if (UnrealConfig.ScanOverrides.fname_to_string)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN fname_to_string\n"));
                 UnrealConfig.ScanOverrides.fname_to_string(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END fname_to_string\n"));
+            }
             if (UnrealConfig.ScanOverrides.static_construct_object)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN static_construct_object\n"));
                 UnrealConfig.ScanOverrides.static_construct_object(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END static_construct_object\n"));
+            }
             if (UnrealConfig.ScanOverrides.gameengine_tick)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN gameengine_tick\n"));
                 UnrealConfig.ScanOverrides.gameengine_tick(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END gameengine_tick\n"));
+            }
             if (UnrealConfig.ScanOverrides.static_find_object)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN static_find_object\n"));
                 UnrealConfig.ScanOverrides.static_find_object(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END static_find_object\n"));
+            }
 
             // Second pass overrides
             if (UnrealConfig.ScanOverrides.fname_constructor)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN fname_constructor\n"));
                 UnrealConfig.ScanOverrides.fname_constructor(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END fname_constructor\n"));
+            }
             if (UnrealConfig.ScanOverrides.guobjectarray)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN guobjectarray\n"));
                 UnrealConfig.ScanOverrides.guobjectarray(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END guobjectarray\n"));
+            }
             if (UnrealConfig.ScanOverrides.fmemory_free)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN fmemory_free\n"));
                 UnrealConfig.ScanOverrides.fmemory_free(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END fmemory_free\n"));
+            }
             if (UnrealConfig.ScanOverrides.gnatives)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN gnatives\n"));
                 UnrealConfig.ScanOverrides.gnatives(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END gnatives\n"));
+            }
             if (UnrealConfig.ScanOverrides.fuobject_hash_tables_get)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN fuobject_hash_tables_get\n"));
                 UnrealConfig.ScanOverrides.fuobject_hash_tables_get(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END fuobject_hash_tables_get\n"));
+            }
             if (UnrealConfig.ScanOverrides.console_manager_singleton)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN console_manager_singleton\n"));
                 UnrealConfig.ScanOverrides.console_manager_singleton(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END console_manager_singleton\n"));
+            }
             if (UnrealConfig.ScanOverrides.process_local_script_function)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN process_local_script_function\n"));
                 UnrealConfig.ScanOverrides.process_local_script_function(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END process_local_script_function\n"));
+            }
             if (UnrealConfig.ScanOverrides.process_internal)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN process_internal\n"));
                 UnrealConfig.ScanOverrides.process_internal(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END process_internal\n"));
+            }
             if (UnrealConfig.ScanOverrides.call_function_by_name_with_arguments)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN call_function_by_name_with_arguments\n"));
                 UnrealConfig.ScanOverrides.call_function_by_name_with_arguments(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END call_function_by_name_with_arguments\n"));
+            }
             if (UnrealConfig.ScanOverrides.process_event)
+            {
+                Output::send(STR("[PRIMAL DIAG] BEGIN process_event\n"));
                 UnrealConfig.ScanOverrides.process_event(empty_containers, override_result);
+                Output::send(STR("[PRIMAL DIAG] END process_event\n"));
+            }
 
             for (const auto& msg : override_result.SuccessMessage)
             {
