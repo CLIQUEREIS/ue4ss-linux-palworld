@@ -44,7 +44,9 @@ jobs:
           fetch-tags: true
 
       - name: Fetch all tags
-        run: git fetch --tags --force origin
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch --tags --force origin
 
       - name: Resolve tag name
         run: echo "TAG_NAME=${{ inputs.tag_name != '' && inputs.tag_name || github.ref_name }}" >> $GITHUB_ENV
@@ -292,7 +294,7 @@ jobs:
         with:
           tag_name: ${{ env.TAG_NAME }}
           prerelease: ${{ inputs.prerelease != '' && inputs.prerelease || false }}
-          target_commitish: linux-native
+          target_commitish: ${{ github.sha }}
           body: |
             ## UE4SS ${{ env.TAG_NAME }} — Linux Native Build
             
