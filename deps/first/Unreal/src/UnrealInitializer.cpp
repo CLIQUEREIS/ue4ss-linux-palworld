@@ -164,24 +164,34 @@ namespace RC::Unreal::UnrealInitializer
             // Skip empty names (the main executable on some systems)
             if (!name || name[0] == '\0')
             {
-                // This is likely the main executable
-                // Calculate total load size from PT_LOAD segments
-                unsigned long total_size = 0;
+                // PRIMAL V4: dlpi_addr is a load bias, not necessarily the image base.
+                // For ET_EXEC it can be zero. Derive the base from PT_LOAD instead.
+                // Keep the legacy flat scan range conservative: only the first
+                // readable load segment until segment-aware scanning is validated.
+                const ElfW(Phdr)* first_load = nullptr;
                 for (int i = 0; i < info->dlpi_phnum; ++i)
                 {
-                    if (info->dlpi_phdr[i].p_type == PT_LOAD)
+                    const auto& ph = info->dlpi_phdr[i];
+                    if (ph.p_type != PT_LOAD || ph.p_memsz == 0) { continue; }
+                    const auto segment_start = info->dlpi_addr + ph.p_vaddr;
+                    Output::send(STR("[PRIMAL ELF] PT_LOAD start={} size={} flags={}\n"),
+                                 reinterpret_cast<void*>(segment_start), ph.p_memsz, ph.p_flags);
+                    if (!first_load || ph.p_vaddr < first_load->p_vaddr)
                     {
-                        unsigned long seg_end = info->dlpi_phdr[i].p_vaddr + info->dlpi_phdr[i].p_memsz;
-                        if (seg_end > total_size)
-                        {
-                            total_size = seg_end;
-                        }
+                        first_load = &ph;
                     }
                 }
+                if (!first_load || !(first_load->p_flags & PF_R))
+                {
+                    Output::send<LogLevel::Warning>(STR("[PRIMAL ELF] No readable first PT_LOAD; using existing fallback.\n"));
+                    return 0;
+                }
                 MODULEINFO main_module{};
-                main_module.lpBaseOfDll = reinterpret_cast<void*>(info->dlpi_addr);
-                main_module.SizeOfImage = total_size;
+                main_module.lpBaseOfDll = reinterpret_cast<void*>(info->dlpi_addr + first_load->p_vaddr);
+                main_module.SizeOfImage = first_load->p_memsz;
                 main_module.EntryPoint = nullptr;
+                Output::send(STR("[PRIMAL ELF] Main image base={} conservative size={}\n"),
+                             main_module.lpBaseOfDll, main_module.SizeOfImage);
 
                 // Set all scan targets to the main executable (non-modular default)
                 for (size_t i = 0; i < static_cast<size_t>(ScanTarget::Max); ++i)
